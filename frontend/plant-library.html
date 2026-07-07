@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Plant Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div><div class="topbar-title">Plant Library</div><div class="topbar-subtitle">Browse all known plants</div></div>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="page-header">
+        <div><h1>Plant Library</h1><p>Explore our database of plants, species, and care guides.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+        <div class="search-bar" style="max-width:320px">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="search-input" placeholder="Search by name…" oninput="handleSearch()" />
+        </div>
+        <div class="filter-chips" style="margin:0">
+          <button class="chip active" onclick="setCategory(null,this)">All</button>
+          <button class="chip" onclick="setCategory('flowering',this)">🌸 Flowering</button>
+          <button class="chip" onclick="setCategory('succulent',this)">🌵 Succulent</button>
+          <button class="chip" onclick="setCategory('tree',this)">🌳 Tree</button>
+          <button class="chip" onclick="setCategory('herb',this)">🌿 Herb</button>
+          <button class="chip" onclick="setCategory('fern',this)">🍃 Fern</button>
+          <button class="chip" onclick="setCategory('shrub',this)">🌾 Shrub</button>
+          <button class="chip" onclick="setCategory('grass',this)">🎋 Grass</button>
+        </div>
+      </div>
+      <div class="grid-auto" id="library-grid">
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Plant Detail Modal -->
+<div class="modal-overlay hidden" id="plant-modal" onclick="closePlantModal()">
+  <div class="modal" style="max-width:600px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-plant-name">Plant Detail</span>
+      <button class="modal-close" onclick="closePlantModal()">✕</button>
+    </div>
+    <div id="modal-plant-content"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/plant-library.js"></script>
+</body>
+</html>

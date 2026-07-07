@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Plant Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div>
+          <div class="topbar-title" id="topbar-plant-name">Plant Detail</div>
+          <div class="topbar-subtitle"><a href="my-plants.html" style="color:var(--text-muted);font-size:0.8rem">← Back to My Plants</a></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-danger" id="delete-btn" onclick="deletePlant()" style="font-size:0.82rem;padding:8px 14px">🗑 Delete</button>
+      </div>
+    </header>
+    <main class="page-content" style="max-width:800px">
+      <div id="plant-detail-content">
+        <div class="skeleton" style="height:200px;border-radius:16px;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:120px;border-radius:16px;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:240px;border-radius:16px"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/my-plant-detail.js"></script>
+</body>
+</html>

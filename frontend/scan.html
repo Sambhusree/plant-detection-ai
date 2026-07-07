@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Scan Plant</title>
+  <meta name="description" content="Scan your plant for AI-powered identification and disease detection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div><div class="topbar-title">Scan Plant</div><div class="topbar-subtitle">AI-powered identification</div></div>
+      </div>
+      <div class="topbar-right">
+        <a href="notifications.html" class="topbar-icon-btn">🔔</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div style="max-width:720px;margin:0 auto">
+        <div class="page-header">
+          <div><h1>Scan a Plant</h1><p>Upload a clear photo to identify species and detect diseases.</p></div>
+        </div>
+
+        <!-- Upload area -->
+        <div id="upload-section">
+          <div class="scan-upload" id="drop-zone" onclick="document.getElementById('file-input').click()">
+            <div id="upload-placeholder">
+              <div class="scan-upload-icon">📸</div>
+              <div class="scan-upload-title">Upload Plant Photo</div>
+              <div class="scan-upload-sub">Drag & drop or click to browse. PNG, JPG up to 10 MB.</div>
+              <button type="button" class="btn-primary" onclick="event.stopPropagation();document.getElementById('file-input').click()">Choose Photo</button>
+            </div>
+            <div id="preview-section" class="hidden">
+              <img id="preview-img" class="scan-preview" alt="Plant preview" />
+              <p id="preview-name" class="text-muted text-sm mb-4"></p>
+            </div>
+          </div>
+          <input type="file" id="file-input" class="scan-input-hidden" accept="image/*" onchange="handleFileSelect(event)" />
+
+          <!-- Options -->
+          <div class="card mt-4">
+            <div class="section-title mb-4" style="margin-bottom:14px">Scan Options <span class="text-muted text-sm">(optional)</span></div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="scan-plant-id">Link to My Plant</label>
+                <select id="scan-plant-id" class="form-input">
+                  <option value="">None</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Use My Location</label>
+                <button type="button" class="btn-secondary w-full" id="geo-btn" onclick="getLocation()">📍 Get Location</button>
+                <div id="geo-status" class="text-muted text-xs mt-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="scan-error" class="alert alert-error hidden mt-4"></div>
+          <button class="btn-primary btn-full mt-4" id="scan-btn" onclick="performScan()" style="margin-top:16px;height:50px;font-size:1rem" disabled>
+            <span class="btn-text">🔬 Analyse Plant</span>
+            <span class="btn-loader hidden"><span class="spinner"></span> Analysing…</span>
+          </button>
+        </div>
+
+        <!-- Result -->
+        <div id="result-section" class="hidden" style="margin-top:28px">
+          <div class="section-header">
+            <h2 class="section-title">Scan Result</h2>
+            <button class="btn-secondary" onclick="resetScan()">↩ New Scan</button>
+          </div>
+          <div id="result-content"></div>
+          <div id="treatment-section" class="hidden" style="margin-top:20px">
+            <div class="section-header">
+              <h2 class="section-title">💊 Treatment Plan</h2>
+            </div>
+            <div id="treatment-content"></div>
+          </div>
+          <div id="save-plant-section" class="hidden" style="margin-top:16px">
+            <button class="btn-primary" id="save-plant-btn" onclick="savePlantFromScan()">
+              <span class="btn-text">🪴 Save to My Plants</span>
+              <span class="btn-loader hidden"><span class="spinner"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>

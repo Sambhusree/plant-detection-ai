@@ -1,0 +1,12 @@
+2026-05-12 18:00:15 | INFO     | app.main:lifespan:31 | Starting Plant Detection API v1.0.0
+2026-05-12 18:00:15 | INFO     | app.main:lifespan:32 | Environment: development
+2026-05-12 18:00:16 | WARNING  | app.config.firebase:init_firebase:21 | Firebase credentials path not set. Push notifications disabled.
+2026-05-12 18:00:16 | INFO     | app.main:lifespan:35 | Application started successfully
+2026-05-12 18:00:35 | INFO     | app.main:lifespan:38 | Shutting down application...
+2026-05-12 18:00:35 | INFO     | app.main:lifespan:41 | Application shutdown complete
+2026-05-12 18:01:19 | INFO     | app.main:lifespan:31 | Starting Plant Detection API v1.0.0
+2026-05-12 18:01:19 | INFO     | app.main:lifespan:32 | Environment: development
+2026-05-12 18:01:19 | WARNING  | app.config.firebase:init_firebase:21 | Firebase credentials path not set. Push notifications disabled.
+2026-05-12 18:01:19 | INFO     | app.main:lifespan:35 | Application started successfully
+2026-05-12 18:30:01 | INFO     | app.main:lifespan:38 | Shutting down application...
+2026-05-12 18:30:01 | INFO     | app.main:lifespan:41 | Application shutdown complete

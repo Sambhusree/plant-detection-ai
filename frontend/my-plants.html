@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — My Plants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div><div class="topbar-title">My Plants</div><div class="topbar-subtitle">Your plant collection</div></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" style="padding:8px 18px;font-size:0.85rem" onclick="openAddModal()">+ Add Plant</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div><h1>My Plants</h1><p>Manage and monitor your plant collection.</p></div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <div class="search-bar" style="max-width:300px">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="search-input" placeholder="Search plants…" oninput="filterPlants()" />
+        </div>
+        <div class="filter-chips" style="margin:0">
+          <button class="chip active" onclick="setFilter('all',this)"     data-filter="all">All</button>
+          <button class="chip"        onclick="setFilter('healthy',this)"  data-filter="healthy">✅ Healthy</button>
+          <button class="chip"        onclick="setFilter('warning',this)"  data-filter="warning">⚠️ Warning</button>
+          <button class="chip"        onclick="setFilter('critical',this)" data-filter="critical">🚨 Critical</button>
+          <button class="chip"        onclick="setFilter('indoor',this)"   data-filter="indoor">🏠 Indoor</button>
+          <button class="chip"        onclick="setFilter('outdoor',this)"  data-filter="outdoor">🌤 Outdoor</button>
+        </div>
+      </div>
+
+      <div class="grid-auto" id="plants-grid">
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+        <div class="plant-card skeleton" style="height:220px"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Add Plant Modal -->
+<div class="modal-overlay hidden" id="add-modal" onclick="closeAddModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">🪴 Add New Plant</span>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <form onsubmit="handleAddPlant(event)">
+      <div class="form-group">
+        <label class="form-label">Plant Name <span class="required">*</span></label>
+        <input type="text" id="add-plant-name" class="form-input" placeholder="e.g. Rose" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nickname</label>
+        <input type="text" id="add-plant-nick" class="form-input" placeholder="My little rose" />
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <select id="add-plant-loc" class="form-input">
+            <option value="">Select…</option>
+            <option value="indoor">Indoor</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image URL</label>
+          <input type="url" id="add-plant-img" class="form-input" placeholder="https://…" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea id="add-plant-notes" class="form-input" rows="3" placeholder="Care notes…" style="resize:vertical"></textarea>
+      </div>
+      <div id="add-plant-error" class="alert alert-error hidden"></div>
+      <button type="submit" class="btn-primary btn-full" id="add-plant-btn">
+        <span class="btn-text">Save Plant</span>
+        <span class="btn-loader hidden"><span class="spinner"></span></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/my-plants.js"></script>
+</body>
+</html>

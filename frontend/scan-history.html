@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Scan History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div><div class="topbar-title">Scan History</div><div class="topbar-subtitle">All your plant scans</div></div>
+      </div>
+      <div class="topbar-right">
+        <a href="scan.html" class="btn-primary" style="padding:8px 18px;font-size:0.85rem">+ New Scan</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div><h1>Scan History</h1><p>Review all past scans and their results.</p></div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <div class="search-bar" style="max-width:320px">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="search-input" placeholder="Search by plant name…" oninput="filterScans()" />
+        </div>
+        <div class="filter-chips" style="margin:0">
+          <button class="chip active" data-filter="all"       onclick="setFilter('all',this)">All</button>
+          <button class="chip"        data-filter="healthy"   onclick="setFilter('healthy',this)">✅ Healthy</button>
+          <button class="chip"        data-filter="diseased"  onclick="setFilter('diseased',this)">⚠️ Diseased</button>
+          <button class="chip"        data-filter="completed" onclick="setFilter('completed',this)">Completed</button>
+          <button class="chip"        data-filter="pending"   onclick="setFilter('pending',this)">Pending</button>
+        </div>
+      </div>
+
+      <div id="scans-list">
+        <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:72px;border-radius:12px"></div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/scan-history.js"></script>
+</body>
+</html>

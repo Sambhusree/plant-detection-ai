@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Admin Login</title>
+  <meta name="description" content="PlantAI admin portal sign-in." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-bg">
+    <div class="auth-bg-blob blob-1" style="background:radial-gradient(circle,#3b82f6,#1d4ed8)"></div>
+    <div class="auth-bg-blob blob-2" style="background:radial-gradient(circle,#8b5cf6,#6d28d9)"></div>
+    <div class="auth-bg-blob blob-3" style="background:radial-gradient(circle,#06b6d4,#0284c7)"></div>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-icon" style="filter:drop-shadow(0 0 12px rgba(96,165,250,0.6))">🛡️</div>
+      <span class="brand-name" style="background:linear-gradient(135deg,#60a5fa,#818cf8);-webkit-background-clip:text;background-clip:text">Admin Portal</span>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="auth-title">Admin Sign In</h1>
+      <p class="auth-subtitle">Restricted access — authorized personnel only</p>
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="admin-email" class="form-input" placeholder="admin@plantai.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="admin-password" class="form-input" placeholder="••••••••" required />
+            <button type="button" class="toggle-password" onclick="toggleAdminPassword()">👁️</button>
+          </div>
+        </div>
+        <div id="admin-error" class="alert alert-error hidden"></div>
+        <button type="submit" class="btn-primary btn-full" id="admin-login-btn"
+          style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">
+          <span class="btn-text">🛡️ Sign In as Admin</span>
+          <span class="btn-loader hidden">⏳</span>
+        </button>
+      </form>
+      <div style="text-align:center;margin-top:16px">
+        <a href="index.html" class="link-sm">← Back to user login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Redirect if already admin
+    if (Auth.getAdminToken()) window.location.href = 'admin.html';
+
+    function toggleAdminPassword() {
+      const inp = document.getElementById('admin-password');
+      inp.type  = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('admin-error');
+      errEl.classList.add('hidden');
+      setLoading('admin-login-btn', true);
+      try {
+        const res  = await AdminAPI.login(
+          document.getElementById('admin-email').value.trim(),
+          document.getElementById('admin-password').value
+        );
+        const data = res?.data || res;
+        Auth.setAdminToken(data.access_token || data.token);
+        window.location.href = 'admin.html';
+      } catch (err) {
+        errEl.textContent = err.message || 'Login failed.';
+        errEl.classList.remove('hidden');
+      } finally {
+        setLoading('admin-login-btn', false);
+      }
+    }
+  </script>
+</body>
+</html>

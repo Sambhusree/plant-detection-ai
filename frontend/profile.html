@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon">🌿</span><span class="sidebar-brand-name">PlantAI</span></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div><div class="topbar-title">Profile</div><div class="topbar-subtitle">Manage your account</div></div>
+      </div>
+    </header>
+    <main class="page-content">
+      <div id="profile-hero" class="profile-hero">
+        <div class="profile-avatar" id="profile-avatar">U</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name">Loading…</div>
+          <div class="profile-email" id="profile-email"></div>
+          <div class="profile-badges" id="profile-badges"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Edit Profile -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:18px">✏️ Edit Profile</div>
+          <form onsubmit="handleUpdateProfile(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="edit-fullname" class="form-input" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" id="edit-phone" class="form-input" placeholder="+91 99999 99999" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Avatar URL</label>
+              <input type="url" id="edit-avatar" class="form-input" placeholder="https://…" />
+            </div>
+            <div id="profile-error"   class="alert alert-error   hidden"></div>
+            <div id="profile-success" class="alert alert-success hidden"></div>
+            <button type="submit" class="btn-primary" id="profile-btn">
+              <span class="btn-text">Save Changes</span>
+              <span class="btn-loader hidden"><span class="spinner"></span></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Preferences -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:18px">⚙️ Preferences</div>
+          <form onsubmit="handleUpdatePrefs(event)">
+            <div class="form-group">
+              <label class="form-label">Plant Environment</label>
+              <select id="pref-env" class="form-input">
+                <option value="">Select…</option>
+                <option value="indoor">Indoor</option>
+                <option value="outdoor">Outdoor</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Experience Level</label>
+              <select id="pref-exp" class="form-input">
+                <option value="">Select…</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Soil Type</label>
+              <select id="pref-soil" class="form-input">
+                <option value="">Select…</option>
+                <option value="clay">Clay</option>
+                <option value="sandy">Sandy</option>
+                <option value="loamy">Loamy</option>
+                <option value="peaty">Peaty</option>
+                <option value="chalky">Chalky</option>
+                <option value="silty">Silty</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:16px;margin-bottom:16px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;cursor:pointer">
+                <input type="checkbox" id="pref-pets" style="width:16px;height:16px;accent-color:var(--accent)" />
+                Has Pets
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;cursor:pointer">
+                <input type="checkbox" id="pref-children" style="width:16px;height:16px;accent-color:var(--accent)" />
+                Has Children
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;cursor:pointer">
+                <input type="checkbox" id="pref-notif" style="width:16px;height:16px;accent-color:var(--accent)" checked />
+                Notifications
+              </label>
+            </div>
+            <div id="prefs-error"   class="alert alert-error   hidden"></div>
+            <div id="prefs-success" class="alert alert-success hidden"></div>
+            <button type="submit" class="btn-primary" id="prefs-btn">
+              <span class="btn-text">Save Preferences</span>
+              <span class="btn-loader hidden"><span class="spinner"></span></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:18px">🔒 Change Password</div>
+          <form onsubmit="handleChangePassword(event)">
+            <div class="form-group">
+              <label class="form-label">Current Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="curr-pass" class="form-input" placeholder="••••••••" required />
+                <button type="button" class="toggle-password" onclick="togglePassword('curr-pass',this)">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="new-pass"  class="form-input" placeholder="Min 8 characters" required minlength="8" />
+                <button type="button" class="toggle-password" onclick="togglePassword('new-pass',this)">👁️</button>
+              </div>
+            </div>
+            <div id="pass-error"   class="alert alert-error   hidden"></div>
+            <div id="pass-success" class="alert alert-success hidden"></div>
+            <button type="submit" class="btn-primary" id="pass-btn">
+              <span class="btn-text">Update Password</span>
+              <span class="btn-loader hidden"><span class="spinner"></span></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Location -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:18px">📍 Location</div>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:16px">
+            Share your location for weather-aware disease detection.
+          </p>
+          <div id="loc-info" style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:16px"></div>
+          <div id="loc-error"   class="alert alert-error   hidden"></div>
+          <div id="loc-success" class="alert alert-success hidden"></div>
+          <button class="btn-primary" id="loc-btn" onclick="updateLocation()">
+            <span class="btn-text">📍 Update Location</span>
+            <span class="btn-loader hidden"><span class="spinner"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn-danger" onclick="confirmLogout()">🚪 Sign Out</button>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

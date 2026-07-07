@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantAI — Dashboard</title>
+  <meta name="description" content="Your PlantAI dashboard — overview of scans, plants, and treatments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon">🌿</span>
+      <span class="sidebar-brand-name">PlantAI</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html"     class="nav-item" data-page="dashboard">  <span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="scan.html"          class="nav-item" data-page="scan">       <span class="nav-icon">🔬</span> Scan Plant</a>
+      <a href="scan-history.html"  class="nav-item" data-page="history">    <span class="nav-icon">📋</span> Scan History</a>
+      <span class="nav-section-label">Plants</span>
+      <a href="my-plants.html"     class="nav-item" data-page="my-plants">  <span class="nav-icon">🪴</span> My Plants</a>
+      <a href="plant-library.html" class="nav-item" data-page="library">    <span class="nav-icon">📚</span> Plant Library</a>
+      <span class="nav-section-label">Health</span>
+      <a href="treatments.html"    class="nav-item" data-page="treatments"> <span class="nav-icon">💊</span> Treatments</a>
+      <a href="notifications.html" class="nav-item" data-page="notifs">     <span class="nav-icon">🔔</span> Notifications <span class="nav-badge" id="notif-count" style="display:none"></span></a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html"       class="nav-item" data-page="profile">    <span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="window.location.href='profile.html'">
+        <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name"  id="sidebar-user-name">Loading…</div>
+          <div class="sidebar-user-email" id="sidebar-user-email"></div>
+        </div>
+      </div>
+      <button class="btn-secondary btn-full mt-2" onclick="logout()" style="margin-top:8px">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <div class="topbar-title">Dashboard</div>
+          <div class="topbar-subtitle" id="topbar-date"></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="notifications.html" class="topbar-icon-btn" title="Notifications">
+          🔔<span class="notif-dot hidden" id="notif-dot"></span>
+        </a>
+        <a href="scan.html" class="btn-primary" style="padding:8px 18px;font-size:0.85rem">
+          + Scan
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Welcome -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1 id="welcome-msg">Good morning! 🌱</h1>
+          <p>Here's what's happening with your plants today.</p>
+        </div>
+        <a href="scan.html" class="btn-primary">🔬 New Scan</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card skeleton" style="height:88px"></div>
+        <div class="stat-card skeleton" style="height:88px"></div>
+        <div class="stat-card skeleton" style="height:88px"></div>
+        <div class="stat-card skeleton" style="height:88px"></div>
+      </div>
+
+      <!-- Two column -->
+      <div class="grid-2" style="margin-top:0">
+        <!-- Recent Scans -->
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">Recent Scans</h2>
+            <a href="scan-history.html" class="link-sm">View all →</a>
+          </div>
+          <div id="recent-scans">
+            <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:72px;border-radius:12px"></div>
+          </div>
+        </div>
+
+        <!-- My Plants -->
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">My Plants</h2>
+            <a href="my-plants.html" class="link-sm">View all →</a>
+          </div>
+          <div id="my-plants-preview">
+            <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:72px;border-radius:12px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:72px;border-radius:12px"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

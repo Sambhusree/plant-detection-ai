@@ -1,0 +1,98 @@
+version: "3.8"
+
+services:
+  # ── FastAPI Backend ────────────────────
+  app:
+    build: .
+    container_name: plant-detection-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - plant-network
+
+  # ── MySQL Database ─────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: plant-detection-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: plant_detection
+      MYSQL_USER: plant_user
+      MYSQL_PASSWORD: plant_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ../database/indexes.sql:/docker-entrypoint-initdb.d/02-indexes.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - plant-network
+
+  # ── Redis ──────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: plant-detection-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - plant-network
+
+  # ── Celery Worker ──────────────────────
+  celery-worker:
+    build: .
+    container_name: plant-detection-celery
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - mysql
+    volumes:
+      - .:/app
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    networks:
+      - plant-network
+
+  # ── Celery Beat (scheduler) ────────────
+  celery-beat:
+    build: .
+    container_name: plant-detection-celery-beat
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    volumes:
+      - .:/app
+    command: celery -A app.tasks.celery_app beat --loglevel=info
+    networks:
+      - plant-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  plant-network:
+    driver: bridge

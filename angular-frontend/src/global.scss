@@ -1,0 +1,94 @@
+/* Core Ionic CSS */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional Ionic CSS that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Ionic Variables */
+:root {
+  --ion-background-color: #0a0f0d;
+  --ion-text-color: #f0fdf4;
+  --ion-color-primary: #10b981;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-danger: #ef4444;
+  --ion-color-success: #4ade80;
+  --ion-color-warning: #facc15;
+}
+
+/* Base styles */
+body {
+  background-color: var(--ion-background-color);
+  color: var(--ion-text-color);
+}
+
+/* Care Guide Styles */
+.care-detail-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border-left: 3px solid var(--ion-color-primary);
+}
+
+.care-detail-icon {
+  font-size: 1.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.care-detail-body {
+  flex-grow: 1;
+}
+
+.care-detail-body strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--ion-color-primary);
+}
+
+.care-detail-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+.care-advice-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.care-advice-list li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.res-card-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: var(--ion-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Keep existing custom classes exactly as-is */
+/* These will be imported via other CSS files in angular.json */
